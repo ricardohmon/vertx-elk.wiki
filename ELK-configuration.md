@@ -26,6 +26,7 @@ The grok filtering plugin comes handy in this situation. This plugin allows to d
         match => [ "timestamp_string", "ISO8601"]
         remove_field => [ "timestamp_string" ]
       }
+    }
 
 The Log4j pattern is not included within the Logstash configuration, however, we can specify it using predefined data formats shipped with Logstash and adapt it to the specific log formats defined in our application, as shown next:
 
@@ -36,8 +37,8 @@ The Log4j pattern is not included within the Logstash configuration, however, we
     LOG4J %{TIMESTAMP_ISO8601:timestamp_string} %{LOGLEVEL:log_level}%{SPACING}%{LOGGER:logger_name}:%{LINE:loc_line} - %{JAVALOGMESSAGE:log_message}
 
 ## Elasticsearch
-Elasticsearch is the central component that enables the efficient indexing and real-time search capabilities of the stack. To take the most advantage of Elasticsearch, we can provide an indexing template of our incoming logs, which can help to optimize the data storage and match the queries issued by Kibana later.  
-In the example below, we see a index template that would be applied to any index matching the pattern _filebeat-*_. Additionally, we declare our new log fields _type_, _host_, _log_level_, _logger_name_, and _log_message_, which are set as _not_analyzed_ except for the last two that are set as _analyzed_ allowing to perform queries based on regular expressions and not restricted by querying the full text. In the example, Logstash is configured to manage the log templates supplied to Elasticsearch.
+Elasticsearch is the central component that enables the efficient indexing and real-time search capabilities of the stack. To take the most advantage of Elasticsearch, we can provide an indexing template of our incoming logs, which can help to optimize the data storage and match the queries issued by Kibana at a later point.  
+In the example below, we see a index template that would be applied to any index matching the pattern `_filebeat-*_`. Additionally, we declare our new log fields `_type_`, `_host_`, `_log_level_`, `_logger_name_`, and `_log_message_`, which are set as `_not_analyzed_` except for the last two that are set as `_analyzed_` allowing to perform queries based on regular expressions and not restricted by querying the full text. In the example, Logstash is configured to manage the log templates supplied to Elasticsearch.
 
     {
       "mappings": {
